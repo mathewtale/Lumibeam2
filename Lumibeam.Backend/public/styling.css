@@ -92,3 +92,8 @@ body {
 .custom-file-upload input {
   display: none;
 }
+
+.custom-file-upload.dragover {
+  border-color: #fd7e14;
+  background-color: #2a2a2a;
+}
