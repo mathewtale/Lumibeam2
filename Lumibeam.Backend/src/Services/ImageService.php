@@ -16,24 +16,20 @@ class ImageService
 
     public function createVersions(
         string $originalPath,
-        string $resizedDirectory,
         string $thumbnailDirectory,
         int $maxWidth = 1200,
         int $maxHeight = 1200
     ): array {
         if (!is_file($originalPath)) {
-            throw new \RuntimeException('De originele afbeelding bestaat niet.');
+            throw new \RuntimeException('The original image does not exist.');
         }
 
         if ($maxWidth < 1 || $maxWidth > 5000 || $maxHeight < 1 || $maxHeight > 5000) {
-            throw new \InvalidArgumentException('De maximale afmetingen moeten tussen 1 en 5000 pixels liggen.');
+            throw new \InvalidArgumentException('The maxinum needs to be between 1 and 5000 pixels.');
         }
-
-        $this->createDirectory($resizedDirectory);
         $this->createDirectory($thumbnailDirectory);
 
         $filename = basename($originalPath);
-        $resizedPath = $resizedDirectory . DIRECTORY_SEPARATOR . $filename;
         $thumbnailPath = $thumbnailDirectory . DIRECTORY_SEPARATOR . $filename;
 
         $thumbnailImage = $this->manager->read($originalPath);
@@ -45,12 +41,11 @@ class ImageService
             'webp' => $thumbnailImage->toWebp(),
             'bmp' => $thumbnailImage->toBitmap(),
             'avif' => $thumbnailImage->toAvif(),
-            default => throw new \InvalidArgumentException('Het afbeeldingsformaat wordt niet ondersteund.'),
+            default => throw new \InvalidArgumentException('This image upload is not supported.'),
         };
         $encodedThumbnail->save($thumbnailPath);
 
         return [
-            'resized' => $resizedPath,
             'thumbnail' => $thumbnailPath,
         ];
     }
@@ -60,7 +55,7 @@ class ImageService
         if (!is_dir($directory)
             && !mkdir($directory, 0755, true)
             && !is_dir($directory)) {
-            throw new \RuntimeException('De map kon niet worden aangemaakt: ' . $directory);
+            throw new \RuntimeException('The folder could not be made.: ' . $directory);
         }
     }
 }

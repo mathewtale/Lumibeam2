@@ -17,40 +17,40 @@ class FileValidator
         $errors = [];
 
         if (!isset($upload['error'], $upload['name'], $upload['tmp_name'])) {
-            return ['Er is geen geldig bestand geüpload.'];
+            return ['No valid file has been uploaded.'];
         }
 
         if (($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-            return ['De upload is mislukt. Probeer het opnieuw.'];
+            return ['The upload failed. Please try again.'];
         }
 
         if (!is_string($upload['name']) || !is_string($upload['tmp_name'])) {
-            return ['De uploadgegevens zijn ongeldig.'];
+            return ['The upload data is invalid.'];
         }
 
         $extension = strtolower(pathinfo((string) $upload['name'], PATHINFO_EXTENSION));
         if (!array_key_exists($extension, self::ALLOWED_MIME_TYPES)) {
-            $errors[] = 'Bestandstype is niet toegestaan. Gebruik JPG, PNG of PDF.';
+            $errors[] = 'File type is not allowed. Please use JPG, PNG or PDF.';
         }
 
         $size = $upload['size'] ?? 0;
         if (!is_numeric($size) || (int) $size > self::MAX_FILE_SIZE) {
-            $errors[] = 'Het bestand is te groot. Maximaal 2 MB.';
+            $errors[] = 'The file is too large. Maximum 2 MB.';
         }
 
         if (!is_uploaded_file((string) $upload['tmp_name'])) {
-            $errors[] = 'Het bestand lijkt niet veilig te zijn.';
+            $errors[] = 'The file does not appear to be safe.';
         }
 
         if (array_key_exists($extension, self::ALLOWED_MIME_TYPES)) {
             $temporaryPath = (string) $upload['tmp_name'];
             if (!is_file($temporaryPath) || !is_readable($temporaryPath)) {
-                $errors[] = 'De inhoud van het bestand komt niet overeen met de bestandsextensie.';
+                $errors[] = 'The content of the file does not match the file extension.';
             } else {
                 $mimeType = $this->detectMimeType($temporaryPath);
 
                 if ($mimeType === false || !in_array($mimeType, self::ALLOWED_MIME_TYPES[$extension], true)) {
-                    $errors[] = 'De inhoud van het bestand komt niet overeen met de bestandsextensie.';
+                    $errors[] = 'The content of the file does not match the file extension.';
                 }
             }
         }
