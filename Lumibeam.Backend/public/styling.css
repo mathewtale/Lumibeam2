@@ -1,5 +1,56 @@
 /* From Uiverse.io by csemszepp */ 
-.custum-file-upload {
+body {
+  padding-top: 3.5rem;
+  color: #5a5a5a;
+}
+
+.carousel {
+  margin-bottom: 4rem;
+}
+
+.carousel-item,
+.lumibeam-slide {
+  height: 32rem;
+}
+
+.lumibeam-slide {
+  width: 100%;
+}
+
+.slide-one {
+  background-image: url("img/slidetwoimage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slide-two {
+  background-image: url("img/imagegroup1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slide-three {
+  background: linear-gradient(135deg, #fd7e14, #dc3545);
+}
+
+.carousel-caption {
+  bottom: 3rem;
+  z-index: 10;
+}
+
+.slide-one .logo,
+.carousel-item .logo {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: 180px;
+  margin: 1rem 0;
+  object-fit: contain;
+}
+
+.custom-file-upload {
   height: 200px;
   width: 300px;
   display: flex;
@@ -16,28 +67,28 @@
   box-shadow: 0px 48px 35px -48px #e8e8e8;
 }
 
-.custum-file-upload .icon {
+.custom-file-upload .icon {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.custum-file-upload .icon svg {
+.custom-file-upload .icon svg {
   height: 80px;
   fill: #e8e8e8;
 }
 
-.custum-file-upload .text {
+.custom-file-upload .text {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.custum-file-upload .text span {
+.custom-file-upload .text span {
   font-weight: 400;
   color: #e8e8e8;
 }
 
-.custum-file-upload input {
+.custom-file-upload input {
   display: none;
 }
