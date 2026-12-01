@@ -25,14 +25,17 @@ body {
 }
 
 .slide-two {
-  background-image: url("img/imagegroup1.jpg");
+  background-image: url("img/slidethreeimage.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .slide-three {
-  background: linear-gradient(135deg, #fd7e14, #dc3545);
+  background-image: url("img/imagegroup1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .carousel-caption {
