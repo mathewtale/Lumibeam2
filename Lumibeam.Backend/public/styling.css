@@ -100,3 +100,9 @@ body {
   border-color: #fd7e14;
   background-color: #2a2a2a;
 }
+
+.btn-primary {
+  background-color: #1c3e75;
+  border-color: white;
+  border-width: 3px;
+}
