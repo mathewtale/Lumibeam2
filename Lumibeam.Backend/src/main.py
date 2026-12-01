@@ -9,10 +9,19 @@ UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
 ALLOWED_EXTENSIONS = {
-    "image/jpeg", 
-    "image/png", 
-    "image/webp"
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp"
     }
+ 
+def find_media_file(media_id: str):
+    for extension in ALLOWED_EXTENSIONS.values():
+        candidate_file = UPLOAD_DIR / f"{media_id}{extension}"
+
+        if candidate_file.is_file():
+            return candidate_file
+
+    return None 
 
 @app.post("/upload/")
 async def upload_Image(image: UploadFile = File(...)):
@@ -29,9 +38,11 @@ async def upload_Image(image: UploadFile = File(...)):
     with file_path.open("wb") as buffer:
         shutil.copyfileobj(image.file, buffer)
 
-        return{
+        return {
             "message": f"Image '{image.filename}' uploaded successfully.",
-            "filename": image.filename,
+            "media_id": unique_id,
+            "filename": filename,
+            "original_filename": image.filename,
             "saved_to": str(file_path)
         }
 
@@ -45,28 +56,16 @@ async def get_media():
                 "filename": file_path.name,
                 "path": str(file_path)
             })
+
     return {"media": media}
-
-    # Reusable function to find an image
-def find_media_file(media_id: str):
-    for extension in ALLOWED_EXTENSIONS.values():
-        candidate = UPLOAD_DIR / f"{media_id}{extension}"
-
-        if candidate.is_file():
-            return candidate
-
-    return None
 
 @app.post("/project/{media_id}")
 async def project_image(media_id: str):
-      # Assuming the images are saved with .png extension
-    image_path = UPLOAD_DIR / f"{media_id}.png"
+    file_path = find_media_file(media_id)
 
-    if not image_path.exists():
-        raise HTTPException(status_code=404, detail="Image not found.")
+    if file_path is None:
+        raise HTTPException(status_code=404, detail="Media file not found.")
 
     return{
-        "message": "Image Found!",
-        "media_id": media_id,
-        "image_path": str(image_path)
+        "message" "image found"
     }
