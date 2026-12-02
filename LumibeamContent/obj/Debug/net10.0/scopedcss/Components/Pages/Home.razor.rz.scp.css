@@ -1,8 +1,11 @@
 /* CSS for Home component */
+*[b-4nkj6ojd10]{
+    color:#fff;
+}
 body[b-4nkj6ojd10] {
-    color: #F29696;
+    color: ´#FFf;
 }
 h1[b-4nkj6ojd10], h2[b-4nkj6ojd10], h3[b-4nkj6ojd10], h4[b-4nkj6ojd10], h5[b-4nkj6ojd10] {
     text-shadow: 0px 0px 20px #FFE2AD;
-    color: #F29696;
+    color: #fff;
 }

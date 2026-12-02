@@ -4,9 +4,11 @@ body {
     min-height: 100vh;
     min-width: 100%;
     background-color: #000000;
+    color:#ffffff;
 }
 h1, h2, h3, h4, h5 {
-    text-shadow: 0px 0px 20px #FFE2AD;
+    color:#ffffff;
+    text-shadow: 0px 0px 20px #ffc067;
 }
 
 .page {
@@ -83,7 +85,11 @@ h1, h2, h3, h4, h5 {
             position: sticky;
             top: 0;
         }
-
+        .footer
+        {
+            background-color:#f78398 ;
+            color:#ffffff;
+        }
         .top-row {
             position: sticky;
             top: 0;

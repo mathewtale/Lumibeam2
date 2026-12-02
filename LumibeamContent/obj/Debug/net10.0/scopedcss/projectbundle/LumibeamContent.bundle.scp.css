@@ -5,9 +5,11 @@ body[b-jes0khztjr] {
     min-height: 100vh;
     min-width: 100%;
     background-color: #000000;
+    color:#ffffff;
 }
 h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes0khztjr] {
-    text-shadow: 0px 0px 20px #FFE2AD;
+    color:#ffffff;
+    text-shadow: 0px 0px 20px #ffc067;
 }
 
 .page[b-jes0khztjr] {
@@ -84,7 +86,11 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
             position: sticky;
             top: 0;
         }
-
+        .footer[b-jes0khztjr]
+        {
+            background-color:#f78398 ;
+            color:#ffffff;
+        }
         .top-row[b-jes0khztjr] {
             position: sticky;
             top: 0;
@@ -129,7 +135,7 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
     cursor: pointer;
     width: 3.5rem;
     height: 2.5rem;
-    color: black;
+    color: #ffffff;
     position: absolute;
     top: 0.5rem;
     right: 1rem;
@@ -143,7 +149,6 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
 
 .top-row[b-y091yi4dhm] {
     min-height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
 }
 
 .navbar-brand[b-y091yi4dhm] {
@@ -186,7 +191,7 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
     }
 
     .nav-item[b-y091yi4dhm]  .nav-link {
-        color: black;
+        color: #ffffff;
         background: none;
         border: none;
         border-radius: 4px;
@@ -199,12 +204,12 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
 
 .nav-item[b-y091yi4dhm]  a.active {
     background-color: rgba(255,255,255,0.37);
-    color: black;
+    color: #ffffff;
 }
 
     .nav-item[b-y091yi4dhm]  .nav-link:hover {
         background-color: rgba(255,255,255,0.1);
-        color: #292830;
+        color: #ffffff;
     }
 
 .nav-scrollable[b-y091yi4dhm] {
@@ -389,10 +394,13 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
 }
 /* /Components/Pages/Home.razor.rz.scp.css */
 /* CSS for Home component */
+*[b-4nkj6ojd10]{
+    color:#fff;
+}
 body[b-4nkj6ojd10] {
-    color: #F29696;
+    color: ´#FFf;
 }
 h1[b-4nkj6ojd10], h2[b-4nkj6ojd10], h3[b-4nkj6ojd10], h4[b-4nkj6ojd10], h5[b-4nkj6ojd10] {
     text-shadow: 0px 0px 20px #FFE2AD;
-    color: #F29696;
+    color: #fff;
 }
