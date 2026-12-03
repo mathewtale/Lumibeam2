@@ -101,8 +101,42 @@ body {
   background-color: #2a2a2a;
 }
 
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.editor-toolbar button,
+.editor-toolbar select {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #5a5a5a;
+  background-color: #212121;
+  color: #e8e8e8;
+  cursor: pointer;
+}
+
+.editor-toolbar button:hover {
+  border-color: #fd7e14;
+}
+
 .btn-primary {
   background-color: #1c3e75;
   border-color: white;
   border-width: 3px;
+}
+
+.nav-item[aria-current="page"] {
+  color: #1c3e75;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a:active {
+  color: #ff008c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
