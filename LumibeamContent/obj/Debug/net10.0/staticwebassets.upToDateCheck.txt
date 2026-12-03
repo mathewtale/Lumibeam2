@@ -1,6 +1,6 @@
 wwwroot\app.css
 wwwroot\favicon.png
-wwwroot\Images\LumiLogo.png
+wwwroot\Images\LumiLogoLight.png
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
@@ -45,6 +45,7 @@ wwwroot\lib\bootstrap\dist\js\bootstrap.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\Images\LumiLogo.png
 Components\Layout\ReconnectModal.razor.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.web.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.server.js

@@ -97,5 +97,5 @@ C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\L
 C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\LumibeamContent.genruntimeconfig.cache
 C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\ref\LumibeamContent.dll
 C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\Lumibeam.C5455818.Up2Date
-C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\compressed\wngyxkhhxu-{0}-b41s64q413-b41s64q413.gz
-C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\compressed\k9wfytaoay-{0}-b41s64q413-b41s64q413.gz
+C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\compressed\wngyxkhhxu-{0}-obez6l34s7-obez6l34s7.gz
+C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\obj\Debug\net10.0\compressed\k9wfytaoay-{0}-obez6l34s7-obez6l34s7.gz

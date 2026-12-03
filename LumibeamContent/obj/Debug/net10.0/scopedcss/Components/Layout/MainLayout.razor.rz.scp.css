@@ -3,8 +3,8 @@ body[b-jes0khztjr] {
     padding: 0;
     min-height: 100vh;
     min-width: 100%;
-    background-color: #000000;
-    color:#ffffff;
+    background-color: #292830;
+    color: #ffffff;
 }
 h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes0khztjr] {
     color:#ffffff;
@@ -16,13 +16,13 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
     position: relative;
     display: flex;
     flex-direction: column;
-    background-color: #000000;
+    background-color: #292830;
 }
 
-    main[b-jes0khztjr] {
-        flex: 1;
-        background-color: #000000;
-    }
+main[b-jes0khztjr] {
+    flex: 1;
+    background-color: #292830;
+}
 
     .btm-menu[b-jes0khztjr] {
         float: left;

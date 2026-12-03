@@ -3,8 +3,8 @@ body {
     padding: 0;
     min-height: 100vh;
     min-width: 100%;
-    background-color: #000000;
-    color:#ffffff;
+    background-color: #292830;
+    color: #ffffff;
 }
 h1, h2, h3, h4, h5 {
     color:#ffffff;
@@ -16,13 +16,13 @@ h1, h2, h3, h4, h5 {
     position: relative;
     display: flex;
     flex-direction: column;
-    background-color: #000000;
+    background-color: #292830;
 }
 
-    main {
-        flex: 1;
-        background-color: #000000;
-    }
+main {
+    flex: 1;
+    background-color: #292830;
+}
 
     .btm-menu {
         float: left;
