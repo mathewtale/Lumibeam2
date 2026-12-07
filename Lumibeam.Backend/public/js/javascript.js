@@ -52,13 +52,13 @@ async function readJsonResponse(response) {
     const contentType = (response.headers.get('content-type') || '').toLowerCase();
 
     if (!contentType.includes('application/json')) {
-        throw new Error(`De server gaf geen JSON terug (HTTP ${response.status}).`);
+        throw new Error(`The server returned an invalid response (HTTP ${response.status}).`);
     }
 
     try {
         return await response.json();
     } catch {
-        throw new Error(`De server gaf ongeldige JSON terug (HTTP ${response.status}).`);
+        throw new Error(`The server returned invalid JSON (HTTP ${response.status}).`);
     }
 }
 

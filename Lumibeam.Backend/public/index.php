@@ -6,7 +6,8 @@ use App\Services\FileService;
 use App\Services\ImageService;
 use App\Validator\FileValidator;
 
-$fileService = new FileService(__DIR__ . '/../storage/uploads');
+$uploadDirectory = __DIR__ . '/../storage/uploads';
+$fileService = new FileService($uploadDirectory);
 $fileValidator = new FileValidator();
 $imageService = new ImageService();
 
@@ -102,14 +103,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['upload'])) {
     if ($errors === []) {
         try {
             $filename = $fileService->storeUpload($_FILES['upload']);
-            $storedPath = __DIR__ . '/../storage/uploads/' . $filename;
+            $storedPath = $uploadDirectory . DIRECTORY_SEPARATOR . $filename;
             $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
             if (in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
                 $versions = $imageService->createVersions(
                     $storedPath,
-                    __DIR__ . '/../storage/uploads/resized',
-                    __DIR__ . '/../storage/uploads/thumbnails',
+                    $uploadDirectory,
                     $maxWidth,
                     $maxHeight
                 );

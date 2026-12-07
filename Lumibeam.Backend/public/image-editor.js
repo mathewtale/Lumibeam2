@@ -4,6 +4,8 @@ const previewCanvas = document.getElementById('preview');
 const dimensionsLabel = document.getElementById('dimensions');
 const editorPanel = document.getElementById('editor-panel');
 const dropzoneRow = document.getElementById('dropzone-row');
+const uploadButton = document.getElementById('upload-button');
+const uploadStatus = document.getElementById('upload-status');
 
 const rotateLeftBtn = document.getElementById('rotate-left-btn');
 const rotateRightBtn = document.getElementById('rotate-right-btn');
@@ -18,6 +20,7 @@ let originalImage = null;
 let rotation = 0;
 let cropRatio = null;
 let filterValue = 'none';
+let selectedFile = null;
 
 function gcd(a, b) {
    return b === 0 ? a : gcd(b, a % b);
@@ -99,10 +102,57 @@ function renderPreview(file) {
    };
 }
 
-previewInput.addEventListener('change', () => renderPreview(previewInput.files[0]));
+function selectFile(file) {
+   if (!file) return;
+
+   selectedFile = file;
+   uploadButton.disabled = false;
+   uploadStatus.textContent = '';
+   renderPreview(file);
+}
+
+previewInput.addEventListener('change', () => selectFile(previewInput.files[0]));
 
 previewDropzone.addEventListener('drop', e => {
-   renderPreview(e.dataTransfer.files[0]);
+   e.preventDefault();
+   selectFile(e.dataTransfer.files[0]);
+});
+
+previewDropzone.addEventListener('dragover', e => {
+   e.preventDefault();
+});
+
+uploadButton.addEventListener('click', async () => {
+   if (!selectedFile) return;
+
+   uploadButton.disabled = true;
+   uploadStatus.textContent = 'Uploading...';
+
+   try {
+      const formData = new FormData();
+      formData.append('upload', selectedFile);
+
+      const response = await fetch('index.php?api=upload', {
+         method: 'POST',
+         body: formData
+      });
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+
+      if (!contentType.includes('application/json')) {
+         throw new Error(`The server returned an invalid response (HTTP ${response.status}).`);
+      }
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+         throw new Error(result.message || 'Upload failed.');
+      }
+
+      uploadStatus.textContent = result.message || 'Image uploaded successfully.';
+   } catch (error) {
+      uploadStatus.textContent = error instanceof Error ? error.message : 'Upload failed.';
+   } finally {
+      uploadButton.disabled = !selectedFile;
+   }
 });
 
 rotateLeftBtn.addEventListener('click', () => {
