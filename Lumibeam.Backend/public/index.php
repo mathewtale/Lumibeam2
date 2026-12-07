@@ -37,14 +37,14 @@ function parseResizeDimensions(array $input): array
 
         if (!is_string($value) || !preg_match('/\A[1-9][0-9]{0,3}\z/', $value)) {
             throw new \InvalidArgumentException(
-                'De maximale ' . $label . ' moet een geheel getal tussen 1 en 5000 pixels zijn.'
+                'The maximum ' . $label . ' must be a whole number between 1 and 5000 pixels.'
             );
         }
 
         $dimension = (int) $value;
         if ($dimension > 5000) {
             throw new \InvalidArgumentException(
-                'De maximale ' . $label . ' moet een geheel getal tussen 1 en 5000 pixels zijn.'
+                'The maximum ' . $label . ' must be a whole number between 1 and 5000 pixels.'
             );
         }
 
