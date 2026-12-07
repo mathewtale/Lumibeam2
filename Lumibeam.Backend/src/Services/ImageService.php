@@ -17,8 +17,7 @@ class ImageService
 
     public function createVersions(
         string $originalPath,
-        string $resizedDirectory,
-        string $thumbnailDirectory,
+        string $outputDirectory,
         int $maxWidth = 1200,
         int $maxHeight = 1200
     ): array {
@@ -30,12 +29,13 @@ class ImageService
             throw new \InvalidArgumentException('De maximale afmetingen moeten tussen 1 en 5000 pixels liggen.');
         }
 
-        $this->createDirectory($resizedDirectory);
-        $this->createDirectory($thumbnailDirectory);
+        $this->createDirectory($outputDirectory);
 
         $filename = basename($originalPath);
-        $resizedPath = $resizedDirectory . DIRECTORY_SEPARATOR . $filename;
-        $thumbnailPath = $thumbnailDirectory . DIRECTORY_SEPARATOR . $filename;
+        $filenameWithoutExtension = pathinfo($filename, PATHINFO_FILENAME);
+        $extension = pathinfo($filename, PATHINFO_EXTENSION);
+        $resizedPath = $outputDirectory . DIRECTORY_SEPARATOR . $filenameWithoutExtension . '_resized.' . $extension;
+        $thumbnailPath = $outputDirectory . DIRECTORY_SEPARATOR . $filenameWithoutExtension . '_thumbnail.' . $extension;
 
         $resizedImage = $this->manager->read($originalPath);
         $resizedImage->scaleDown($maxWidth, $maxHeight);

@@ -129,6 +129,10 @@ body {
   overflow: hidden;
 }
 
+#editor-panel[hidden] {
+  display: none;
+}
+
 .editor-canvas-area {
   flex: 1;
   display: flex;
@@ -212,6 +216,28 @@ body {
 .reset-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #212121;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.upload-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#upload-status {
+  margin: 0.5rem 0 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
 }
 
 .btn-primary {
