@@ -39,34 +39,49 @@
       </div>
 
       <div id="editor-panel" hidden>
-         <div class="row justify-content-center">
+         <div class="editor-canvas-area">
             <canvas id="preview"></canvas>
-         </div>
-         <div class="row justify-content-center">
             <span id="dimensions"></span>
          </div>
 
-         <div class="row justify-content-center editor-toolbar">
-            <button type="button" id="rotate-left-btn">Rotate left</button>
-            <button type="button" id="rotate-right-btn">Rotate right</button>
+         <aside class="editor-panel-aside">
+            <div class="panel-section">
+               <h6 class="panel-section-title">Transform</h6>
+               <div class="panel-section-controls">
+                  <button type="button" id="rotate-left-btn">↺ Left</button>
+                  <button type="button" id="rotate-right-btn">↻ Right</button>
+               </div>
+            </div>
 
-            <button type="button" id="crop-square-btn">Crop 1:1</button>
-            <button type="button" id="crop-16-9-btn">Crop 16:9</button>
-            <button type="button" id="crop-4-3-btn">Crop 4:3</button>
-            <button type="button" id="crop-full-btn">Full image</button>
+            <div class="panel-section">
+               <h6 class="panel-section-title">Crop</h6>
+               <div class="panel-section-controls">
+                  <button type="button" id="crop-square-btn">1:1</button>
+                  <button type="button" id="crop-16-9-btn">16:9</button>
+                  <button type="button" id="crop-4-3-btn">4:3</button>
+                  <button type="button" id="crop-full-btn">Full</button>
+               </div>
+            </div>
 
-            <select id="filter-select">
-               <option value="none">No filter</option>
-               <option value="grayscale(1)">Grayscale</option>
-               <option value="sepia(1)">Sepia</option>
-               <option value="invert(1)">Invert</option>
-               <option value="blur(3px)">Blur</option>
-               <option value="brightness(1.4)">Brighten</option>
-               <option value="contrast(1.5)">Contrast</option>
-            </select>
+            <div class="panel-section">
+               <h6 class="panel-section-title">Adjustments</h6>
+               <div class="panel-section-controls">
+                  <select id="filter-select">
+                     <option value="none">No filter</option>
+                     <option value="grayscale(1)">Grayscale</option>
+                     <option value="sepia(1)">Sepia</option>
+                     <option value="invert(1)">Invert</option>
+                     <option value="blur(3px)">Blur</option>
+                     <option value="brightness(1.4)">Brighten</option>
+                     <option value="contrast(1.5)">Contrast</option>
+                  </select>
+               </div>
+            </div>
 
-            <button type="button" id="reset-edits-btn">Reset edits</button>
-         </div>
+            <div class="panel-section">
+               <button type="button" id="reset-edits-btn" class="reset-btn">Reset edits</button>
+            </div>
+         </aside>
       </div>
    </div>
 
