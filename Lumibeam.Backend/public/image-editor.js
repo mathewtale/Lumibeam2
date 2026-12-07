@@ -130,6 +130,20 @@ uploadButton.addEventListener('click', async () => {
       const formData = new FormData();
       formData.append('upload', selectedFile);
 
+      if (filterValue !== 'none') {
+         const filteredType = selectedFile.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+         const filteredExtension = filteredType === 'image/jpeg' ? 'jpg' : 'png';
+         const filteredBlob = await new Promise(resolve => {
+            previewCanvas.toBlob(resolve, filteredType, 0.9);
+         });
+
+         if (!filteredBlob) {
+            throw new Error('The filtered image could not be created.');
+         }
+
+         formData.append('filtered', filteredBlob, `filtered.${filteredExtension}`);
+      }
+
       const response = await fetch('index.php?api=upload', {
          method: 'POST',
          body: formData

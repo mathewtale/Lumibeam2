@@ -3,59 +3,25 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/Services/FileService.php';
 
 use App\Services\FileService;
-use App\Services\ImageService;
 use App\Validator\FileValidator;
 
 $uploadDirectory = __DIR__ . '/../storage/uploads';
 $fileService = new FileService($uploadDirectory);
 $fileValidator = new FileValidator();
-$imageService = new ImageService();
 
 $errors = [];
-$successMessage = '';
-$pdfMessage = '';
 $api = $_GET['api'] ?? null;
 
 function respondWithJson(array $payload, int $status = 200): never
 {
     http_response_code($status);
+    // Tell the browser that the response contains JSON.
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     exit;
 }
 
-function parseResizeDimensions(array $input): array
-{
-    $dimensions = [];
-
-    foreach (['max_width' => 'breedte', 'max_height' => 'hoogte'] as $field => $label) {
-        $value = $input[$field] ?? '';
-
-        if ($value === '') {
-            $dimensions[$field] = 1200;
-            continue;
-        }
-
-        if (!is_string($value) || !preg_match('/\A[1-9][0-9]{0,3}\z/', $value)) {
-            throw new \InvalidArgumentException(
-                'The maximum ' . $label . ' must be a whole number between 1 and 5000 pixels.'
-            );
-        }
-
-        $dimension = (int) $value;
-        if ($dimension > 5000) {
-            throw new \InvalidArgumentException(
-                'The maximum ' . $label . ' must be a whole number between 1 and 5000 pixels.'
-            );
-        }
-
-        $dimensions[$field] = $dimension;
-    }
-
-    return $dimensions;
-}
-
-
+// Check whether the requested endpoint is "files".
 if ($api === 'files') {
     try {
         respondWithJson([
@@ -66,74 +32,71 @@ if ($api === 'files') {
         error_log('DocFlow files API error: ' . $e->getMessage());
         respondWithJson([
             'success' => false,
-            'message' => 'Bestanden laden is mislukt.',
+            'message' => 'Loading documents has failed.',
         ], 500);
     }
 }
 
+// Check whether the requested API endpoint exists.
 if ($api !== null && !in_array($api, ['files', 'upload', 'export'], true)) {
+    // Return a 404 response if the endpoint does not exist.
     respondWithJson([
         'success' => false,
-        'message' => 'API-endpoint niet gevonden.',
+        'message' => 'API-endpoint not found.',
     ], 404);
 }
 
 if ($api === 'export' && $_SERVER['REQUEST_METHOD'] !== 'POST') {
     respondWithJson([
         'success' => false,
-        'message' => 'Gebruik POST om een export te maken.',
+        'message' => 'Use POST to create an export.',
     ], 405);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['upload'])) {
     $errors = [];
-    $maxWidth = 1200;
-    $maxHeight = 1200;
+    $errors = array_merge($errors, $fileValidator->validateUpload($_FILES['upload']));
+    $filteredUpload = $_FILES['filtered'] ?? null;
 
-    try {
-        $dimensions = parseResizeDimensions($_POST);
-        $maxWidth = $dimensions['max_width'];
-        $maxHeight = $dimensions['max_height'];
-    } catch (\InvalidArgumentException $e) {
-        $errors[] = $e->getMessage();
+    if (is_array($filteredUpload)) {
+        $errors = array_merge($errors, $fileValidator->validateUpload($filteredUpload));
     }
 
-    $errors = array_merge($errors, $fileValidator->validateUpload($_FILES['upload']));
-
     if ($errors === []) {
+        $storedPaths = [];
+        $successMessage = '';
+
         try {
             $filename = $fileService->storeUpload($_FILES['upload']);
-            $storedPath = $uploadDirectory . DIRECTORY_SEPARATOR . $filename;
-            $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+            $storedPaths[] = $uploadDirectory . DIRECTORY_SEPARATOR . 'original' . DIRECTORY_SEPARATOR . $filename;
+            $successMessage = 'Original saved: ' . htmlspecialchars($filename);
 
-            if (in_array($extension, ['jpg', 'jpeg', 'png'], true)) {
-                $versions = $imageService->createVersions(
-                    $storedPath,
-                    $uploadDirectory,
-                    $maxWidth,
-                    $maxHeight
-                );
-
-                $successMessage = 'File saved and processed: ' . htmlspecialchars($filename)
-                    . ' | thumbnail: ' . htmlspecialchars(basename($versions['thumbnail']))
-                    . ' | maximum dimensions: ' . $maxWidth . ' x ' . $maxHeight . ' px';
-            } else {
-                $successMessage = 'File saved: ' . htmlspecialchars($filename);
+            if (is_array($filteredUpload)) {
+                $filteredFilename = $fileService->storeUpload($filteredUpload, true);
+                $storedPaths[] = $uploadDirectory . DIRECTORY_SEPARATOR . 'filtered' . DIRECTORY_SEPARATOR . $filteredFilename;
+                $successMessage .= ' | Filtered version saved: ' . htmlspecialchars($filteredFilename);
             }
         } catch (\Throwable $e) {
+            foreach ($storedPaths as $storedPath) {
+                if (is_file($storedPath) && !unlink($storedPath)) {
+                    error_log('Lumibeam upload cleanup failed: ' . $storedPath);
+                }
+            }
+
             error_log('DocFlow upload error: ' . $e->getMessage());
             $errors[] = 'Saving or processing the file failed.';
         }
     }
-
+    // Determine whether the upload request should receive JSON.
     $isAjaxRequest = $api === 'upload'
         || !empty($_SERVER['HTTP_X_REQUESTED_WITH'])
+        // Check whether the request contains multipart form data.
         || str_contains((string) ($_SERVER['CONTENT_TYPE'] ?? ''), 'multipart/form-data');
 
     if ($isAjaxRequest) {
         respondWithJson([
             'success' => $errors === [],
-            'message' => $errors === [] ? $successMessage : implode(' | ', $errors),
+            'message' => $errors === [] ? ($successMessage ?? '') : implode(' | ', $errors),
         ], $errors === [] ? 200 : 400);
     }
 }
