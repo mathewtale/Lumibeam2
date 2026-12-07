@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Lumibeam</title>
+   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+   <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+   <header>
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+         <a class="navbar-brand" href="index.html">Lumibeam</a>
+         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
+            aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+         <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav mr-auto">
+               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+               <li class="nav-item"><a class="nav-link" href="upload.html">Upload</a></li>
+               <li class="nav-item active"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+   <div class="container" id="upload">
+      <div class="row justify-content-center" id="dropzone-row">
+         <div class="col-auto">
+            <label for="file" class="custom-file-upload">
+               <div class="icon">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                     <path d="M10 1H18C19.6569 1 21 2.34315 21 4V9C21 9.55228 20.5523 10 20 10C19.4477 10 19 9.55228 19 9V4C19 3.44772 18.5523 3 18 3H11V8C11 8.55228 10.5523 9 10 9H5V20C5 20.5523 5.44772 21 6 21H7C7.55228 21 8 21.4477 8 22C8 22.5523 7.55228 23 7 23H6C4.34315 23 3 21.6569 3 20V8C3 7.73478 3.10536 7.48043 3.29289 7.29289L9.29289 1.29289C9.48043 1.10536 9.73478 1 10 1ZM6.41421 7H9V4.41421L6.41421 7ZM16.5 11C18.858 11 20.7924 12.8136 20.9844 15.122C22.7175 15.5606 24 17.1305 24 19C24 21.2091 22.2091 23 20 23H13C10.7909 23 9 21.2091 9 19C9 17.1305 10.2825 15.5606 12.0156 15.122C12.2076 12.8136 14.142 11 16.5 11Z"></path>
+                  </svg>
+               </div>
+               <div class="text"><span id="upload-label">Drag and drop an image, or click to upload</span></div>
+               <input id="file" type="file" accept="image/jpeg,image/png">
+            </label>
+         </div>
+      </div>
+
+      <div id="editor-panel" hidden>
+         <div class="editor-canvas-area">
+            <canvas id="preview"></canvas>
+            <span id="dimensions"></span>
+         </div>
+
+         <aside class="editor-panel-aside">
+            <div class="panel-section">
+               <h6 class="panel-section-title">Transform</h6>
+               <div class="panel-section-controls">
+                  <button type="button" id="rotate-left-btn">↺ Left</button>
+                  <button type="button" id="rotate-right-btn">↻ Right</button>
+               </div>
+            </div>
+
+            <div class="panel-section">
+               <h6 class="panel-section-title">Crop</h6>
+               <div class="panel-section-controls">
+                  <button type="button" id="crop-square-btn">1:1</button>
+                  <button type="button" id="crop-16-9-btn">16:9</button>
+                  <button type="button" id="crop-4-3-btn">4:3</button>
+                  <button type="button" id="crop-full-btn">Full</button>
+               </div>
+            </div>
+
+            <div class="panel-section">
+               <h6 class="panel-section-title">Adjustments</h6>
+               <div class="panel-section-controls">
+                  <select id="filter-select">
+                     <option value="none">No filter</option>
+                     <option value="grayscale(1)">Grayscale</option>
+                     <option value="sepia(1)">Sepia</option>
+                     <option value="invert(1)">Invert</option>
+                     <option value="blur(3px)">Blur</option>
+                     <option value="brightness(1.4)">Brighten</option>
+                     <option value="contrast(1.5)">Contrast</option>
+                  </select>
+               </div>
+            </div>
+
+            <div class="panel-section">
+               <button type="button" id="reset-edits-btn" class="reset-btn">Reset edits</button>
+            </div>
+            <div class="panel-section">
+               <button type="button" id="upload-button" class="upload-btn" disabled>Upload to storage</button>
+               <p id="upload-status" role="status" aria-live="polite"></p>
+            </div>
+         </aside>
+      </div>
+   </div>
+
+   <!-- jQuery -->
+   <script src="vendor/bootstrap/jquery.slim.min.js"></script>
+
+   <!-- Popper.js -->
+   <script src="vendor/bootstrap/popper.min.js"></script>
+
+   <!-- Bootstrap JavaScript -->
+   <script src="vendor/bootstrap/bootstrap.min.js"></script>
+
+   <script src="image-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Lumibeam</title>
+   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+   <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+   <header>
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+         <a class="navbar-brand" href="index.html">Lumibeam</a>
+         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
+            aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+         </button>
+         <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav mr-auto">
+               <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+               <li class="nav-item"><a class="nav-link" href="upload.html">Upload</a></li>
+            </ul>
+         </div>
+      </nav>
+   </header>
+
+   <main role="main">
+      <div id="myCarousel" class="carousel slide" data-ride="carousel">
+         <ol class="carousel-indicators">
+            <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#myCarousel" data-slide-to="1"></li>
+            <li data-target="#myCarousel" data-slide-to="2"></li>
+         </ol>
+         <div class="carousel-inner">
+            <div class="carousel-item active">
+               <div class="lumibeam-slide slide-one"></div>
+               <div class="container">
+                  <div class="carousel-caption text-left">
+                     <h1>Share your light.</h1>
+                     <p>Upload an image and create with Lumibeam.</p>
+                     <p><a class="btn btn-lg btn-primary" href="upload.html">Upload image</a></p>
+                  </div>
+               </div>
+            </div>
+            <div class="carousel-item">
+               <div class="lumibeam-slide slide-two"></div>
+               <div class="container">
+                  <div class="carousel-caption text-right">
+                     <h1>Made for your gallery.</h1>
+                     <p>Present every image beautifully.</p>
+                  </div>
+               </div>
+            </div>
+            <div class="carousel-item">
+               <div class="lumibeam-slide slide-three"></div>
+               <div class="container">
+                  <div class="carousel-caption">
+                     <h1>Made with love from our Lumibeam team.</h1>
+                     <p>Organize and preview your visual ideas.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+         </a>
+         <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+         </a>
+      </div>
+   </main>
+
+   <!-- jQuery -->
+   <script src="vendor/bootstrap/jquery.slim.min.js"></script>
+
+   <!-- Popper.js -->
+   <script src="vendor/bootstrap/popper.min.js"></script>
+
+   <script src="vendor/bootstrap/bootstrap.min.js"></script>
+   <script src="js/javascript.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+/* From Uiverse.io by csemszepp */
+:root {
+  --canvas-bg: #1a1a1a;
+  --panel-bg: #2a2a2a;
+  --panel-border: #3d3d3d;
+  --text-light: #e4e4e4;
+  --accent: #fd7e14;
+}
+
+body {
+  background-color: #2A2A2A;
+  color: #e4e4e4;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+}
+
+body {
+  padding-top: 3.5rem;
+  color: #5a5a5a;
+}
+
+.carousel {
+  margin-bottom: 4rem;
+}
+
+.carousel-item,
+.lumibeam-slide {
+  height: 32rem;
+}
+
+.lumibeam-slide {
+  width: 100%;
+}
+
+.slide-one {
+  background-image: url("img/slidetwoimage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slide-two {
+  background-image: url("img/slidethreeimage.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slide-three {
+  background-image: url("img/imagegroup1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.carousel-caption {
+  bottom: 3rem;
+  z-index: 10;
+}
+
+.slide-one .logo,
+.carousel-item .logo {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: 180px;
+  margin: 1rem 0;
+  object-fit: contain;
+}
+
+#upload {
+  min-height: calc(100vh - 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.custom-file-upload {
+  height: 200px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: space-between;
+  gap: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #e8e8e8;
+  background-color: #212121;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+
+.custom-file-upload .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-file-upload .icon svg {
+  height: 80px;
+  fill: #e8e8e8;
+}
+
+.custom-file-upload .text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-file-upload .text span {
+  font-weight: 400;
+  color: #e8e8e8;
+}
+
+.custom-file-upload input {
+  display: none;
+}
+
+.custom-file-upload.dragover {
+  border-color: #fd7e14;
+  background-color: #2a2a2a;
+}
+
+#editor-panel {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 500px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#editor-panel[hidden] {
+  display: none;
+}
+
+.editor-canvas-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: var(--canvas-bg);
+  background-image:
+    linear-gradient(45deg, #222 25%, transparent 25%), linear-gradient(-45deg, #222 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #222 75%), linear-gradient(-45deg, transparent 75%, #222 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  padding: 2rem;
+}
+
+.editor-canvas-area canvas {
+  max-width: 100%;
+  max-height: 60vh;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.editor-canvas-area #dimensions {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.editor-panel-aside {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: var(--panel-bg);
+  border-left: 1px solid var(--panel-border);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-section-title {
+  color: var(--text-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 0.6rem;
+}
+
+.panel-section-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel-section-controls button,
+.panel-section-controls select {
+  flex: 1 1 auto;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #5a5a5a;
+  background-color: #212121;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.panel-section-controls button:hover {
+  border-color: var(--accent);
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #5a5a5a;
+  background-color: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #212121;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.upload-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#upload-status {
+  margin: 0.5rem 0 0;
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background-color: #1c3e75;
+  border-color: white;
+  border-width: 3px;
+}
+
+.nav-item[aria-current="page"] {
+  color: #1c3e75;
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+a:active {
+  color: #ff008c;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
