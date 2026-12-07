@@ -3,6 +3,7 @@ const previewInput = document.getElementById('file');
 const previewCanvas = document.getElementById('preview');
 const dimensionsLabel = document.getElementById('dimensions');
 const editorPanel = document.getElementById('editor-panel');
+const dropzoneRow = document.getElementById('dropzone-row');
 
 const rotateLeftBtn = document.getElementById('rotate-left-btn');
 const rotateRightBtn = document.getElementById('rotate-right-btn');
@@ -91,6 +92,7 @@ function renderPreview(file) {
          filterValue = 'none';
          filterSelect.value = 'none';
 
+         dropzoneRow.hidden = true;
          editorPanel.hidden = false;
          redraw();
       };
