@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B3CDB164-DF1C-237F-62AF-C8F3C122BA0E}|LumibeamContent.csproj|c:\\users\\maan0015\\documents\\github\\lumibeam2\\lumibeamcontent\\components\\pages\\aboutus.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -30,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,27 +42,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "NavMenu.razor.css",
-              "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\NavMenu.razor.css",
-              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor.css",
-              "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\NavMenu.razor.css",
-              "RelativeToolTip": "Components\\Layout\\NavMenu.razor.css",
-              "ViewState": "AgIAAD4AAAAAAAAAAADwv0oAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-12-02T08:28:00.148Z",
+              "DocumentIndex": 0,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Pages\\Home.razor*",
+              "RelativeToolTip": "Components\\Pages\\Home.razor*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T12:29:43.956Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "Home.razor.css",
+              "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Pages\\Home.razor.css",
+              "RelativeDocumentMoniker": "Components\\Pages\\Home.razor.css",
+              "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Pages\\Home.razor.css",
+              "RelativeToolTip": "Components\\Pages\\Home.razor.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-03T12:29:40.511Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "MainLayout.razor.css",
               "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\MainLayout.razor.css",
               "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor.css",
               "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\MainLayout.razor.css",
               "RelativeToolTip": "Components\\Layout\\MainLayout.razor.css",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABcAAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-11-25T10:10:48.928Z",
               "EditorCaption": "",
@@ -85,26 +99,12 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "NavMenu.razor",
-              "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\NavMenu.razor",
-              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
-              "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\NavMenu.razor",
-              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-25T10:14:13.885Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "MainLayout.razor",
               "DocumentMoniker": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\MainLayout.razor",
               "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
               "ToolTip": "C:\\Users\\maan0015\\Documents\\GitHub\\Lumibeam2\\LumibeamContent\\Components\\Layout\\MainLayout.razor",
               "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB0AAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACEAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T12:14:15.583Z",
               "EditorCaption": "",

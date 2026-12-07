@@ -10,7 +10,8 @@ h1[b-jes0khztjr], h2[b-jes0khztjr], h3[b-jes0khztjr], h4[b-jes0khztjr], h5[b-jes
     color:#ffffff;
     text-shadow: 0px 0px 20px #ffc067;
 }
-
+.color[b-jes0khztjr]
+{color:#FFFFFF;}
 .page[b-jes0khztjr] {
     min-height: 100vh;
     position: relative;

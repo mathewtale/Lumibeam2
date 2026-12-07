@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LumibeamContent")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0a308e7e4c3d0e5c7545fd3ccfb99d53fca34b48")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ac1bd46a96fb96eecb60b82aabc0504b1b07f7b4")]
 [assembly: System.Reflection.AssemblyProductAttribute("LumibeamContent")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LumibeamContent")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
