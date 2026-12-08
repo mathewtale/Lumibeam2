@@ -68,6 +68,18 @@ body {
   object-fit: contain;
 }
 
+.gallery-page {
+  padding-top: 2rem;
+}
+
+.gallery-title {
+  margin-bottom: 1.5rem;
+}
+
+.gallery-empty {
+  color: #5a5a5a;
+}
+
 #upload {
   min-height: calc(100vh - 3.5rem);
   display: flex;

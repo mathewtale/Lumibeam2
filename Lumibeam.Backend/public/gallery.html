@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="en">
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
             <span class="navbar-toggler-icon"></span>
          </button>
          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav mr-auto"> 
+            <ul class="navbar-nav mr-auto">
                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                <li class="nav-item"><a class="nav-link" href="upload.html">Upload</a></li>
                <li class="nav-item active"><a class="nav-link" href="gallery.html">Gallery</a></li>
@@ -24,8 +24,24 @@
          </div>
       </nav>
    </header>
+
+   <main role="main" class="container gallery-page">
+      <h1 class="gallery-title">Gallery</h1>
+
+      <p id="gallery-empty" class="gallery-empty" hidden>No images uploaded yet.</p>
+
+      <div id="gallery-grid" class="row"></div>
+   </main>
+
+   <!-- jQuery -->
+   <script src="vendor/bootstrap/jquery.slim.min.js"></script>
+
+   <!-- Popper.js -->
+   <script src="vendor/bootstrap/popper.min.js"></script>
+
+   <!-- Bootstrap JavaScript -->
+   <script src="vendor/bootstrap/bootstrap.min.js"></script>
+
+   <script src="gallery.js"></script>
 </body>
 </html>
-</nav>
-</header>
-</body>

@@ -17,12 +17,12 @@ class FileService
 
         // Include root-level files from earlier uploads as well as both current folders.
         $directories = [
-            $this->uploadDirectory,
-            $this->uploadDirectory . DIRECTORY_SEPARATOR . 'original',
-            $this->uploadDirectory . DIRECTORY_SEPARATOR . 'filtered',
+            'root' => $this->uploadDirectory,
+            'original' => $this->uploadDirectory . DIRECTORY_SEPARATOR . 'original',
+            'filtered' => $this->uploadDirectory . DIRECTORY_SEPARATOR . 'filtered',
         ];
 
-        foreach ($directories as $directory) {
+        foreach ($directories as $variant => $directory) {
             foreach (new \FilesystemIterator($directory, \FilesystemIterator::SKIP_DOTS) as $file) {
                 if (!$file->isFile()) {
                     continue;
@@ -38,6 +38,7 @@ class FileService
 
                 $files[] = [
                     'name' => $file->getFilename(),
+                    'variant' => $variant,
                     'type' => $type,
                     'size' => $file->getSize(),
                     'modified' => date(DATE_ATOM, $file->getMTime()),
