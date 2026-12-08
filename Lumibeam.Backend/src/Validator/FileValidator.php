@@ -10,7 +10,7 @@ class FileValidator
         'png' => ['image/png'],
         'pdf' => ['application/pdf'],
     ];
-    private const MAX_FILE_SIZE = 2 * 1024 * 1024;
+    private const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
     public function validateUpload(array $upload): array
     {
@@ -35,7 +35,7 @@ class FileValidator
 
         $size = $upload['size'] ?? 0;
         if (!is_numeric($size) || (int) $size > self::MAX_FILE_SIZE) {
-            $errors[] = 'The file is too large. Maximum 2 MB.';
+            $errors[] = 'The file is too large. Maximum 10 MB.';
         }
 
         if (!is_uploaded_file((string) $upload['tmp_name'])) {

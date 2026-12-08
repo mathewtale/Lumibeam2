@@ -80,6 +80,18 @@ body {
   color: #5a5a5a;
 }
 
+#gallery-grid .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  transition: height 0.2s ease, object-fit 0.2s ease;
+}
+
+#gallery-grid .card-img-top:hover {
+  height: auto;
+  object-fit: contain;
+  background-color: #000;
+}
+
 #upload {
   min-height: calc(100vh - 3.5rem);
   display: flex;
