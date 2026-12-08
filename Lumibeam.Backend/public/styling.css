@@ -58,6 +58,88 @@ body {
   z-index: 10;
 }
 
+.instructions-section {
+  padding: 1.5rem 15px 5rem;
+  color: var(--text-light);
+}
+
+.instructions-heading {
+  margin-bottom: 2.25rem;
+}
+
+.instructions-eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.instructions-heading h2 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.instruction-layout {
+  margin: 0;
+}
+
+.instruction-card {
+  position: relative;
+  min-height: 240px;
+  padding: 2rem 2rem 1.75rem;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  text-align: center;
+}
+
+.instruction-card + .instruction-card {
+  border-left: 0;
+}
+
+.instruction-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.instruction-card h3 {
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.instruction-card p {
+  margin-bottom: 0;
+  color: #c6c6c6;
+  line-height: 1.6;
+}
+
+.instructions-action {
+  margin-top: 2rem;
+}
+
+@media (max-width: 767.98px) {
+  .instruction-card + .instruction-card {
+    border-left: 1px solid var(--panel-border);
+    border-top: 0;
+  }
+
+  .instruction-card {
+    min-height: 0;
+  }
+}
+
 .slide-one .logo,
 .carousel-item .logo {
   display: block;
