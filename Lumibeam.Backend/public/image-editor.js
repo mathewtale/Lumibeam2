@@ -26,11 +26,13 @@ function gcd(a, b) {
    return b === 0 ? a : gcd(b, a % b);
 }
 
+// Show pixel dimensions alongside their simplified aspect ratio.
 function showDimensions(width, height) {
    const divisor = gcd(width, height);
    dimensionsLabel.textContent = `${width}x${height} (${width / divisor}:${height / divisor})`;
 }
 
+// Calculate a centered crop rectangle; a null ratio keeps the whole image.
 function computeCropRect(image, ratio) {
    if (!ratio) {
       return { sx: 0, sy: 0, sw: image.width, sh: image.height };
@@ -56,6 +58,7 @@ function computeCropRect(image, ratio) {
    };
 }
 
+// Rebuild the preview from the original image so edits don't compound.
 function redraw() {
    if (!originalImage) return;
 
@@ -70,6 +73,7 @@ function redraw() {
    const context = previewCanvas.getContext('2d');
    context.clearRect(0, 0, outWidth, outHeight);
 
+   // Apply the filter and rotation while drawing only the selected crop.
    context.save();
    context.filter = filterValue;
    context.translate(outWidth / 2, outHeight / 2);
@@ -80,6 +84,7 @@ function redraw() {
    showDimensions(outWidth, outHeight);
 }
 
+// Load a selected file and reset editing controls for the new image.
 function renderPreview(file) {
    if (!file) return;
 
@@ -122,6 +127,8 @@ previewDropzone.addEventListener('dragover', e => {
    e.preventDefault();
 });
 
+// Keep the original file as the main upload and attach a rendered copy only when
+// a filter is selected. The canvas preview already includes crop and rotation.
 uploadButton.addEventListener('click', async () => {
    if (!selectedFile) return;
 
@@ -133,6 +140,7 @@ uploadButton.addEventListener('click', async () => {
       formData.append('upload', selectedFile);
 
       if (filterValue !== 'none') {
+         // Match the generated image format to the input's JPEG/PNG type.
          const filteredType = selectedFile.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
          const filteredExtension = filteredType === 'image/jpeg' ? 'jpg' : 'png';
          const filteredBlob = await new Promise(resolve => {
@@ -163,6 +171,7 @@ uploadButton.addEventListener('click', async () => {
 
       uploadStatus.textContent = result.message || 'Image uploaded successfully.';
    } catch (error) {
+      // Show server and client-side upload errors in the status area.
       uploadStatus.textContent = error instanceof Error ? error.message : 'Upload failed.';
    } finally {
       uploadButton.disabled = !selectedFile;

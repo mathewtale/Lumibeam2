@@ -52,7 +52,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
 }
-
+ 
 .carousel-caption {
   bottom: 3rem;
   z-index: 10;
@@ -106,7 +106,7 @@ body {
   height: 52px;
   margin: 0 auto 1.25rem;
   border: 2px solid var(--accent);
-  border-radius: 50%;
+  border-radius: 10px;
   color: var(--accent);
   font-size: 1.25rem;
   font-weight: 700;
@@ -357,6 +357,12 @@ body {
 .btn-primary {
   background-color: #1c3e75;
   border-color: white;
+  border-width: 3px;
+}
+
+.btn-primary:hover {
+  background-color: #09172f;
+  border-color: rgb(255, 255, 255);
   border-width: 3px;
 }
 
