@@ -7,14 +7,16 @@ import shutil
 # Ghost Arcade button and thumbnail positions
 ADD_FILES_BUTTON = (1582, 950)
 FILE_PICKER_IMAGE = (284, 216)
-
+TEST_LIVE_FOLDER = Path(
+    r"C:\github repositories\Lumibeam2\Lumibeam.Backend\src\test_live"
+)
 
 def get_thumbnail_position(number):
     columns = 3
-    first_x = 1559
-    first_y = 369
-    horizontal_spacing = 140
-    vertical_spacing = 105
+    first_x = 1564
+    first_y = 264
+    horizontal_spacing = 143
+    vertical_spacing = 110
 
     index = number - 1
     column = index % columns
@@ -50,16 +52,17 @@ def import_and_select_image(thumbnail_number):
     print("Clicking Add Files...")
     pyautogui.click(*ADD_FILES_BUTTON)
 
-    time.sleep(2)
+    time.sleep(8)
 
-    # Select the image
     # Double-click the image to import it
     pyautogui.doubleClick(*FILE_PICKER_IMAGE, interval=0.2)
-    time.sleep(3)
+    time.sleep(5)
 
-    # Open/import the selected image
-    pyautogui.press("enter")
-    time.sleep(3)
+    print("Selecting new thumbnail...")
+    thumbnail_position = get_thumbnail_position(thumbnail_number)
+
+    pyautogui.click(*thumbnail_position)
+    time.sleep(1)
 
     time.sleep(3)
 
@@ -74,10 +77,6 @@ def import_and_select_image(thumbnail_number):
 
 
 if __name__ == "__main__":
-
-    TEST_LIVE_FOLDER = Path(
-        r"C:\github repositories\Lumibeam2\Lumibeam.Backend\src\test_live"
-    )
 
     UPLOAD_FOLDER = Path(
         r"C:\github repositories\Lumibeam2\Lumibeam.Backend\src\uploads"

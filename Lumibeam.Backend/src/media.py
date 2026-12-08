@@ -1,78 +1,105 @@
+
 from pathlib import Path
-import shutil
 import time
+import threading
+
+from watchdog.observers import Observer
+from watchdog.events import FileSystemEventHandler
 
 from media_queue import media_queue
+from playback import playback_loop
 
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
-TEST_LIVE_DIR = Path(__file__).resolve().parent / "test_live"
 
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-CHECK_INTERVAL_SECONDS = 3 * 60
-
-
-def add_new_images(known_images):
-    images = [
-        file_path
-        for file_path in UPLOAD_DIR.iterdir()
-        if file_path.is_file()
-        and file_path.suffix.lower() in IMAGE_EXTENSIONS
-        and file_path not in known_images
-    ]
-
-    # Queue older uploads first.
-    images.sort(key=lambda file_path: file_path.stat().st_mtime)
-
-    for image_path in images:
-        try:
-            media_queue.enqueue(image_path)
-        except ValueError:
-            print("Queue is full. Cannot add more images right now.")
-            break
-
-        known_images.add(image_path)
-        print(f"Added to queue: {image_path.name}")
+IMAGE_EXTENSIONS = {
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+}
 
 
-def show_next_image():
-    if media_queue.is_empty():
-        return False
+def wait_for_file_ready(file_path):
+    previous_size = -1
+    stable_checks = 0
 
-    image_path = media_queue.dequeue()
-    TEST_LIVE_DIR.mkdir(exist_ok=True)
+    while stable_checks < 3:
+        if not file_path.exists():
+            return False
 
-    new_image = TEST_LIVE_DIR / image_path.name
-    shutil.copy2(image_path, new_image)
+        current_size = file_path.stat().st_size
 
-    for old_image in TEST_LIVE_DIR.iterdir():
-        if (
-            old_image.is_file()
-            and old_image.suffix.lower() in IMAGE_EXTENSIONS
-            and old_image != new_image
-        ):
-            old_image.unlink()
+        if current_size == previous_size and current_size > 0:
+            stable_checks += 1
+        else:
+            stable_checks = 0
 
-    print(f"Now showing: {new_image.name}")
+        previous_size = current_size
+        time.sleep(0.5)
+
     return True
 
 
-def watch_uploads():
-    UPLOAD_DIR.mkdir(exist_ok=True)
-    known_images = set()
+class UploadHandler(FileSystemEventHandler):
 
-    print(f"Checking for new images every 3 minutes in: {UPLOAD_DIR}")
+    def process_media(self, file_path):
+        if file_path.suffix.lower() not in IMAGE_EXTENSIONS:
+            return
 
-    while True:
-        add_new_images(known_images)
+        if not wait_for_file_ready(file_path):
+            return
 
-        if not show_next_image():
-            print("No images are waiting in the queue.")
+        try:
+            media_queue.enqueue(file_path)
+            print(f"New image added to queue: {file_path.name}")
+            print(f"Queue size: {media_queue.size()}")
 
-        time.sleep(CHECK_INTERVAL_SECONDS)
+        except ValueError:
+            print("Queue is full. Cannot add more images.")
+
+    def on_created(self, event):
+        if event.is_directory:
+            return
+
+        file_path = Path(event.src_path)
+        self.process_media(file_path)
+
+    def on_moved(self, event):
+        if event.is_directory:
+            return
+
+        file_path = Path(event.dest_path)
+        self.process_media(file_path)
 
 
 if __name__ == "__main__":
+
+    playback_thread = threading.Thread(
+        target=playback_loop,
+        daemon=True
+    )
+    playback_thread.start()
+
+    UPLOAD_DIR.mkdir(exist_ok=True)
+
+    event_handler = UploadHandler()
+    observer = Observer()
+
+    observer.schedule(
+        event_handler,
+        str(UPLOAD_DIR),
+        recursive=False
+    )
+
+    observer.start()
+
+    print("Lumibeam is watching for new uploads!")
+
     try:
-        watch_uploads()
+        while True:
+            time.sleep(1)
+
     except KeyboardInterrupt:
-        print("Stopped watching the uploads folder.")
+        observer.stop()
+
+    observer.join()
