@@ -37,8 +37,40 @@ if ($api === 'files') {
     }
 }
 
+// Check whether the requested endpoint is "file" (streams a single uploaded file's bytes).
+if ($api === 'file') {
+    $name = basename((string) ($_GET['name'] ?? ''));
+    $variant = $_GET['variant'] ?? 'original';
+    $allowedVariants = ['root', 'original', 'filtered'];
+
+    if ($name === '' || !in_array($variant, $allowedVariants, true)) {
+        http_response_code(400);
+        exit;
+    }
+
+    $directory = $variant === 'root' ? $uploadDirectory : $uploadDirectory . DIRECTORY_SEPARATOR . $variant;
+    $path = $directory . DIRECTORY_SEPARATOR . $name;
+
+    if (!is_file($path)) {
+        http_response_code(404);
+        exit;
+    }
+
+    $mimeType = match (strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
+        'jpg', 'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'pdf' => 'application/pdf',
+        default => 'application/octet-stream',
+    };
+
+    header('Content-Type: ' . $mimeType);
+    header('Content-Length: ' . (string) filesize($path));
+    readfile($path);
+    exit;
+}
+
 // Check whether the requested API endpoint exists.
-if ($api !== null && !in_array($api, ['files', 'upload', 'export'], true)) {
+if ($api !== null && !in_array($api, ['files', 'upload', 'export', 'file'], true)) {
     // Return a 404 response if the endpoint does not exist.
     respondWithJson([
         'success' => false,
