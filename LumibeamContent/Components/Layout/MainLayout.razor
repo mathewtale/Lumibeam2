@@ -1,7 +1,9 @@
 ﻿@namespace LumibeamContent.Components.Layout
+@using LumibeamContent.Components.Pages
 @inherits LayoutComponentBase
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
 <div class="page h-100 overflow-hidden ">
    
     
@@ -9,7 +11,7 @@
     <main>
         <div class="top-row px-4 mw-100">
             <div class="offcanvans-position ">
-                <button class="btn btm-menu  " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
+                <button class="btn btm-menu " type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLeft" aria-controls="offcanvasLeft">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
                         <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z" />
                     </svg>
@@ -25,22 +27,23 @@
                     <NavMenu />
                 </div>
             </div>
-          
         </div>
         <div class="row ">
             <article class="content  px-4">
                 <div class="col-12 text-center">
-                    <img src="images/LumiLogo.png" style="height: 550px;width: 900px; margin: 0 auto 0 auto;" class="" />
+                    <img src="images/LumiLogo.png" class="logo" />
                 </div>
                 @Body
             </article>
         </div>
     </main>
+    <div class=" w-100 footer">WeAreTheCoolest Inc.</div>
 </div>
-<div class="fixed-bottom w-100 footer" style="height:20px;"></div>
+
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+

@@ -2,6 +2,8 @@ wwwroot\app.css
 wwwroot\favicon.png
 wwwroot\Images\LumiLogo.png
 wwwroot\Images\LumiLogoLight.png
+wwwroot\Images\Small_logo.webp
+wwwroot\js\theme.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
@@ -49,6 +51,7 @@ wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 Components\Layout\ReconnectModal.razor.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.web.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.server.js
+C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\wwwroot\js\theme.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.server.js
 C:\Users\maan0015\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.web.js
 C:\Users\maan0015\Documents\GitHub\Lumibeam2\LumibeamContent\Components\Layout\ReconnectModal.razor.js

@@ -1,0 +1,74 @@
+﻿@* @page "/themeswitch"
+<script src="js/theme.js"></script>
+
+@inject IJSRuntime JS
+
+<button class="theme-switch"
+        @onclick="ToggleTheme">
+
+    @if (currentTheme == "light")
+    {
+        <i class="bi bi-moon-fill"></i>
+        <span></span>
+    }
+    else
+    {
+        <i class="bi bi-sun-fill"></i>
+        <span></span>
+    }
+
+</button>
+
+@code {
+    private string currentTheme = "light";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            currentTheme = await JS.InvokeAsync<string>(
+                "themeManager.getTheme");
+
+            await JS.InvokeVoidAsync(
+                "themeManager.setTheme", currentTheme);
+
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleTheme()
+    {
+        currentTheme = await JS.InvokeAsync<string>(
+            "themeManager.toggleTheme");
+    }
+} *@
+
+@inject IJSRuntime JS
+
+<button class="btn btn-primary" @onclick="ToggleTheme">
+    Toggle theme (@currentTheme)
+</button>
+
+@code {
+    private string currentTheme = "light";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            currentTheme = await JS.InvokeAsync<string>(
+                "themeManager.getTheme");
+
+            await JS.InvokeVoidAsync(
+                "themeManager.setTheme", currentTheme);
+
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleTheme()
+    {
+        currentTheme = await JS.InvokeAsync<string>(
+            "themeManager.toggleTheme");
+    }
+}

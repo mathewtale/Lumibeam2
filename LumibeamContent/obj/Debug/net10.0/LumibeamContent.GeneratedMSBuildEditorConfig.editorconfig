@@ -27,10 +27,6 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/maan0015/Documents/GitHub/Lumibeam2/LumibeamContent/Components/Pages/Aboutus.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBYm91dHVzLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/maan0015/Documents/GitHub/Lumibeam2/LumibeamContent/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -67,6 +63,14 @@ build_metadata.AdditionalFiles.CssScope = b-y091yi4dhm
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-d0vov9407l
 
+[C:/Users/maan0015/Documents/GitHub/Lumibeam2/LumibeamContent/Components/Pages/Aboutus.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xBYm91dHVzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-rtrwqw3t9n
+
 [C:/Users/maan0015/Documents/GitHub/Lumibeam2/LumibeamContent/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-4nkj6ojd10
+
+[C:/Users/maan0015/Documents/GitHub/Lumibeam2/LumibeamContent/Components/Pages/Themeswitch.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xUaGVtZXN3aXRjaC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-neo0b9zcrq
