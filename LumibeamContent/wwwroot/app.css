@@ -1,7 +1,20 @@
 html, body {
+    height: 100%;
+    margin: 0;
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
+/*[data-bs-theme="light"] {
+    --lumibeam-accent: #6c63ff;
+    --lumibeam-panel: #4C657E;
+}
 
+[data-bs-theme="dark"] {
+    --lumibeam-accent: #938cff;
+    --lumibeam-panel: #4C657E;
+}*/
+body {
+ 
+}
 a, .btn-link {
     color: #006bb7;
 }
